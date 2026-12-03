@@ -15,9 +15,10 @@
   <link rel="preload" href="./assets/updating/space-grotesk-600.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./assets/updating/instrument-serif-italic.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="./assets/updating/style.css?v=nav-3">
-  <link rel="stylesheet" href="./assets/research/research.css?v=1">
+  <link rel="stylesheet" href="./assets/research/research.css?v=2">
   <link rel="stylesheet" href="./assets/cv/cv.css?v=1">
   <script src="./assets/updating/scene.js?v=cv-2" defer></script>
+  <script src="./assets/research/research.js?v=1" defer></script>
   <script src="./assets/cv/cv.js?v=1" type="module"></script>
 </head>
 <body>
@@ -47,9 +48,15 @@
         <div class="research-content">
           <header class="research-heading">
             <div><p class="section-label">01 / RESEARCH</p><h2 id="research-title" tabindex="-1">Selected work.</h2></div>
-            <span class="research-index">01 / PUBLICATION</span>
+            <div class="research-controls" role="group" aria-label="Switch publications" hidden>
+              <button type="button" class="research-prev" aria-label="Previous publication" aria-controls="research-publications" title="Previous publication (Left arrow)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 6-6 6 6 6M4 12h16" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <span class="research-counter" aria-hidden="true"><span class="research-current">01</span><span class="research-total">/ 02</span></span>
+              <button type="button" class="research-next" aria-label="Next publication" aria-controls="research-publications" title="Next publication (Right arrow)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6 6 6-6 6M20 12H4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
           </header>
-          <article class="publication" aria-labelledby="gaussolve-title">
+          <p class="research-status sr-only" role="status" aria-atomic="true"></p>
+          <div class="research-carousel" id="research-publications" role="region" aria-roledescription="carousel" aria-label="Research publications">
+          <article class="publication" aria-labelledby="gaussolve-title" data-publication="Gaussians Can Subtract, WACV 2027">
             <div class="publication-info">
               <div class="publication-details">
                 <p class="publication-venue"><span>WACV 2027</span><span class="publication-topic">NEURAL RENDERING</span></p>
@@ -73,6 +80,29 @@
               <figcaption><span>GAUSSOLVE</span><span>Subtract what conflicts. Refill what is revealed.</span></figcaption>
             </figure>
           </article>
+          <article class="publication" aria-labelledby="i2v-focal-title" data-publication="I2V-FOCAL, IROS 2026">
+            <div class="publication-info">
+              <div class="publication-details">
+                <p class="publication-venue"><span>IROS 2026</span><span class="publication-topic">AUTONOMOUS DRIVING</span></p>
+                <h3 id="i2v-focal-title"><a href="https://ieeexplore.ieee.org/document/11776226" target="_blank" rel="noopener noreferrer">I2V-<em>FOCAL</em><span class="publication-subtitle">Fusion of Consistent Appearance and Lighting for Infrastructure-to-Vehicle Synthesis</span></a></h3>
+                <p class="publication-authors">Yiyan Wang<sup>*</sup>, Jingqi Wang<sup>*</sup>, <strong>Haohan Liu<sup>*</sup></strong>, Yuzhou Tang, Jialei Chen, Dongchun Ren, Tetsuo Shibuya</p>
+                <p class="publication-contribution">* Equal contribution</p>
+              </div>
+              <div class="publication-overview">
+                <p class="publication-summary">Turns sparse roadside videos into editable, relightable driving scenes, combining geometry-aware appearance generation with mesh-guided Gaussian rendering.</p>
+                <nav class="publication-links" aria-label="I2V-FOCAL resources">
+                  <a href="https://ieeexplore.ieee.org/document/11776226" target="_blank" rel="noopener noreferrer">Paper <span aria-hidden="true">↗</span></a>
+                </nav>
+              </div>
+            </div>
+            <figure class="publication-figure">
+              <a href="https://ieeexplore.ieee.org/document/11776226" target="_blank" rel="noopener noreferrer" aria-label="Read the I2V-FOCAL paper on IEEE Xplore">
+                <img src="./assets/research/i2v-focal-teaser.webp" width="1757" height="568" alt="I2V-FOCAL overview: roadside views of an intersection, reconstructed and edited vehicles, and synthesized views around an ego vehicle." loading="lazy" decoding="async">
+              </a>
+              <figcaption><span>I2V-FOCAL</span><span>From roadside views to editable, relightable ego-view simulation.</span></figcaption>
+            </figure>
+          </article>
+          </div>
         </div>
       </section>
       <section class="page-section cv" data-section="cv" id="cv" aria-labelledby="cv-title">
