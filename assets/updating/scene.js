@@ -271,4 +271,19 @@
   setMotion();
   initCoverStories();
   requestAnimationFrame(navigateToHash);
+  // Font loading can change the height of the Research section above CV.
+  // Realign an initial deep link once, unless the visitor has already interacted.
+  const initialHash = location.hash;
+  const initialNavigation = new AbortController();
+  let visitorInteracted = false;
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(type => {
+    addEventListener(type, () => { visitorInteracted = true; },
+      { once: true, passive: true, signal: initialNavigation.signal });
+  });
+  document.fonts.ready.then(() => {
+    requestAnimationFrame(() => {
+      if (!visitorInteracted && !storyOpen && location.hash === initialHash) navigateToHash();
+      initialNavigation.abort();
+    });
+  });
 })();
