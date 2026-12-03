@@ -27,6 +27,7 @@
     if (chapter === currentChapter) return;
     currentChapter = chapter;
     root.classList.toggle('research-active', sectionIds[chapter] === 'research');
+    root.classList.toggle('cv-active', sectionIds[chapter] === 'cv');
     pageNumber.textContent = String(chapter + 1).padStart(2, '0');
     [...pageLinks, ...primaryLinks].forEach(link => {
       if (link.getAttribute('href') === `#${sectionIds[chapter]}`) link.setAttribute('aria-current', 'page');

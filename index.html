@@ -16,7 +16,9 @@
   <link rel="preload" href="./assets/updating/instrument-serif-italic.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="./assets/updating/style.css?v=nav-3">
   <link rel="stylesheet" href="./assets/research/research.css?v=1">
-  <script src="./assets/updating/scene.js?v=nav-3" defer></script>
+  <link rel="stylesheet" href="./assets/cv/cv.css?v=1">
+  <script src="./assets/updating/scene.js?v=cv-1" defer></script>
+  <script src="./assets/cv/cv.js?v=1" type="module"></script>
 </head>
 <body>
   <div class="scene" aria-hidden="true">
@@ -73,8 +75,33 @@
           </article>
         </div>
       </section>
-      <section class="page-section placeholder" data-section="cv" id="cv" aria-labelledby="cv-title">
-        <div class="section-content"><p class="section-label">02 / CV</p><h2 id="cv-title" tabindex="-1"><span class="sr-only">CV — </span>updating.</h2></div>
+      <section class="page-section cv" data-section="cv" id="cv" aria-labelledby="cv-title">
+        <div class="cv-content">
+          <header class="cv-heading">
+            <h2 id="cv-title" tabindex="-1">Curriculum vitae.</h2>
+            <nav class="cv-actions" aria-label="CV document actions">
+              <a href="./assets/cv/Haohan_Liu_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Haohan Liu's CV PDF in a new tab">Open PDF</a>
+              <a href="./assets/cv/Haohan_Liu_CV.pdf" download="Haohan_Liu_CV.pdf">Download</a>
+            </nav>
+          </header>
+          <div class="cv-reader">
+            <div class="cv-toolbar" role="group" aria-label="PDF preview controls" hidden>
+              <span class="cv-page-count">1 / 1</span>
+              <div class="cv-zoom">
+                <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+                <output class="cv-zoom-value" aria-live="polite" aria-label="Zoom level">100%</output>
+                <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+                <button type="button" data-zoom="fit">Fit width</button>
+              </div>
+            </div>
+            <div class="cv-document" tabindex="0" role="region" aria-label="CV PDF preview. Scroll to read the document.">
+              <div class="cv-sheet">
+                <img class="cv-placeholder" src="./assets/cv/Haohan_Liu_CV-preview.png" width="1118" height="1600" alt="Haohan Liu's curriculum vitae. Use Open PDF to read the accessible original document." loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+          <div class="cv-details"><span>HAOHAN LIU</span><span class="cv-status" role="status">PDF · 1 page</span><a class="cv-return" href="#top">Back to top</a></div>
+        </div>
       </section>
     </div>
   </main>
